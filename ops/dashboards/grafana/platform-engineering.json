@@ -1,0 +1,248 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "Developer Satisfaction (1-10)",
+      "type": "gauge",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "targets": [{"expr": "m5_developer_satisfaction", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 6},
+              {"color": "green", "value": 8}
+            ]
+          },
+          "max": 10, "min": 0
+        }
+      }
+    },
+    {
+      "title": "CI Build Time (seconds)",
+      "type": "graph",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "targets": [{"expr": "rate(m5_ci_build_seconds_sum[5m]) / rate(m5_ci_build_seconds_count[5m])", "legendFormat": "Avg Build Time", "refId": "A"}]
+    },
+    {
+      "title": "Toil Hours / Week",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "targets": [{"expr": "m5_toil_hours_per_week", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 10},
+              {"color": "red", "value": 15}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Deploy Frequency (per day)",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0},
+      "targets": [{"expr": "m5_deploy_frequency_per_day", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 1},
+              {"color": "green", "value": 10}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Portal Daily Active Users",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 6},
+      "targets": [{"expr": "m5_portal_dau", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 30},
+              {"color": "green", "value": 60}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Self-Service Rate (%)",
+      "type": "gauge",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 6},
+      "targets": [{"expr": "m5_self_service_rate_percent", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 50},
+              {"color": "green", "value": 80}
+            ]
+          },
+          "max": 100, "min": 0
+        }
+      }
+    },
+    {
+      "title": "Services in Catalog",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 6},
+      "targets": [{"expr": "m5_catalog_services_total", "refId": "A"}]
+    },
+    {
+      "title": "Template Adoption (%)",
+      "type": "gauge",
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 6},
+      "targets": [{"expr": "m5_template_adoption_percent", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 50},
+              {"color": "green", "value": 85}
+            ]
+          },
+          "max": 100, "min": 0
+        }
+      }
+    },
+    {
+      "title": "GitOps Sync Status",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 12},
+      "targets": [{"expr": "m5_gitops_sync_status", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {"options": {"0": {"text": "OUT OF SYNC", "color": "red"}, "1": {"text": "SYNCED", "color": "green"}}, "type": "value"}
+          ]
+        }
+      }
+    },
+    {
+      "title": "Canary Weight (%)",
+      "type": "gauge",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 12},
+      "targets": [{"expr": "m5_canary_weight_percent", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "max": 100, "min": 0,
+          "thresholds": {
+            "steps": [
+              {"color": "blue", "value": null},
+              {"color": "green", "value": 100}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Rollbacks Total",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 12},
+      "targets": [{"expr": "sum(m5_rollback_total)", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 3},
+              {"color": "red", "value": 5}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Drift Corrections",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 12},
+      "targets": [{"expr": "m5_drift_corrections_total", "refId": "A"}]
+    },
+    {
+      "title": "mTLS Active Connections",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 18},
+      "targets": [{"expr": "m5_mtls_connections_active", "refId": "A"}]
+    },
+    {
+      "title": "Circuit Breakers Open",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 18},
+      "targets": [{"expr": "m5_circuit_breaker_open", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 1}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Request Success Rate",
+      "type": "gauge",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 18},
+      "targets": [{"expr": "m5_request_success_rate", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "max": 1, "min": 0.9, "decimals": 4,
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": 0.95},
+              {"color": "green", "value": 0.99}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Infrastructure Cost ($/month)",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 18},
+      "targets": [{"expr": "m5_infra_cost_monthly", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 800},
+              {"color": "red", "value": 1200}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["module-5", "platform-engineering"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "title": "Module 5: Platform Engineering & Advanced Automation",
+  "uid": "module5-platform-engineering",
+  "version": 1
+}
